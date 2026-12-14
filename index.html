@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para a minha princesa Evinha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --rosa: #e86a92; --rosa-claro: #fde4ec; --vinho: #7a2340; --creme: #fff8f5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Nunito', sans-serif; color: #4a2a35; background: var(--creme); line-height: 1.6; overflow-x: hidden; }
+  section { max-width: 860px; margin: 0 auto; padding: 72px 22px; position: relative; z-index: 1; }
+  h1, h2 { font-family: 'Great Vibes', cursive; font-weight: 400; color: var(--vinho); margin: 0 0 12px; }
+  h1 { font-size: clamp(3rem, 9vw, 5.5rem); line-height: 1.1; }
+  h2 { font-size: clamp(2.4rem, 6vw, 3.4rem); text-align: center; }
+  .sub { text-align: center; color: #9a5a70; margin-top: 0; }
+
+  /* capa */
+  .capa { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+          background: radial-gradient(circle at 50% 30%, #ffd6e3 0%, var(--creme) 70%); max-width: none; }
+  .capa p { font-size: 1.15rem; max-width: 560px; }
+  .seta { margin-top: 40px; font-size: 2rem; color: var(--rosa); animation: pula 1.6s infinite; text-decoration: none; }
+  @keyframes pula { 50% { transform: translateY(10px); } }
+
+  /* contador */
+  .contador { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 28px 0 8px; }
+  .caixa { background: #fff; border-radius: 18px; padding: 18px 8px; text-align: center; box-shadow: 0 6px 20px rgba(232,106,146,.18); }
+  .caixa b { display: block; font-size: clamp(1.8rem, 6vw, 2.8rem); color: var(--rosa); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .caixa span { font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: #9a5a70; }
+  .nota { text-align: center; font-size: .95rem; color: #9a5a70; }
+  .mini { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  .mini div { background: var(--rosa-claro); border-radius: 999px; padding: 8px 18px; font-size: .95rem; }
+
+  /* linha do tempo */
+  .tempo { position: relative; margin-top: 36px; }
+  .tempo::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: var(--rosa-claro); transform: translateX(-50%); }
+  .momento { position: relative; width: 50%; padding: 0 34px 44px; }
+  .momento:nth-child(odd) { left: 0; text-align: right; }
+  .momento:nth-child(even) { left: 50%; }
+  .momento::after { content: '♥'; position: absolute; top: 0; color: var(--rosa); font-size: 1.4rem; background: var(--creme); }
+  .momento:nth-child(odd)::after { right: -10px; }
+  .momento:nth-child(even)::after { left: -10px; }
+  .data { font-weight: 800; color: var(--rosa); }
+  .momento h3 { margin: 2px 0 6px; color: var(--vinho); }
+  .momento img { width: 100%; max-height: 420px; object-fit: cover; object-position: center 35%; border-radius: 14px; margin-top: 10px; box-shadow: 0 6px 18px rgba(0,0,0,.1); }
+  @media (max-width: 640px) {
+    .tempo::before { left: 10px; }
+    .momento, .momento:nth-child(even) { width: 100%; left: 0; text-align: left; padding: 0 0 36px 36px; }
+    .momento::after, .momento:nth-child(odd)::after, .momento:nth-child(even)::after { left: 0; right: auto; }
+    .contador { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* cartões */
+  .cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 28px; }
+  .cartao { background: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 6px 20px rgba(232,106,146,.12); }
+  .cartao .ico { font-size: 1.8rem; }
+  .eventos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 28px; }
+  .evento { background: #fff; border-radius: 22px; padding: 18px; text-align: center; box-shadow: 0 6px 20px rgba(232,106,146,.15); }
+  .evento img { width: 100%; height: 320px; object-fit: cover; object-position: center 30%; border-radius: 16px; }
+  .evento .emoji { font-size: 4rem; padding: 40px 0 10px; }
+  .evento h3 { margin: 12px 0 2px; color: var(--vinho); }
+  .regressiva { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+  .regressiva div { background: var(--rosa-claro); border-radius: 12px; padding: 8px 10px; min-width: 58px; font-size: .75rem; text-transform: uppercase; color: #9a5a70; }
+  .regressiva b { display: block; font-size: 1.5rem; color: var(--rosa); font-variant-numeric: tabular-nums; }
+  .chegou { display: none; font-weight: 800; color: var(--rosa); }
+  .evento.passou .regressiva { display: none; }
+  .evento.passou .chegou { display: block; }
+  .album { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 28px; }
+  .album figure { margin: 0; background: #fff; padding: 12px 12px 16px; border-radius: 6px; box-shadow: 0 8px 22px rgba(0,0,0,.12); transform: rotate(-2deg); transition: transform .3s; }
+  .album figure:nth-child(even) { transform: rotate(2deg); }
+  .album figure:hover { transform: rotate(0) scale(1.03); }
+  .album img { width: 100%; height: 340px; object-fit: cover; object-position: center 35%; display: block; }
+  .album figcaption { font-family: 'Great Vibes', cursive; font-size: 1.7rem; color: var(--vinho); text-align: center; margin-top: 8px; }
+  .musicas { display: grid; gap: 16px; margin-top: 28px; }
+  .musica { background: #fff; border-radius: 18px; padding: 20px 22px; box-shadow: 0 6px 20px rgba(232,106,146,.12); }
+  .musica h3 { margin: 0; color: var(--vinho); }
+  .musica .artista { color: #9a5a70; font-size: .95rem; }
+  .musica blockquote { margin: 12px 0; padding-left: 14px; border-left: 3px solid var(--rosa); font-style: italic; }
+  .musica iframe, .yt { display: block; width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 12px; margin-top: 12px; }
+  .yt { background: #000 center/cover; cursor: pointer; position: relative; }
+  .yt span { position: absolute; inset: 0; margin: auto; width: 68px; height: 48px; border-radius: 14px; background: rgba(232,106,146,.92); color: #fff; font-size: 1.5rem; display: grid; place-items: center; }
+  .video { display: block; width: 100%; max-width: 340px; margin: 26px auto 0; border-radius: 22px; box-shadow: 0 10px 30px rgba(122,35,64,.2); }
+  .sonhos { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+  .sonhos li { background: #fff; border: 2px solid var(--rosa-claro); border-radius: 999px; padding: 10px 18px; }
+
+  /* carta final */
+  .carta { background: #fff; border-radius: 24px; padding: 36px 28px; box-shadow: 0 10px 30px rgba(122,35,64,.12); font-size: 1.08rem; }
+  .assinatura { font-family: 'Great Vibes', cursive; font-size: 2.2rem; color: var(--vinho); text-align: right; margin: 18px 0 0; }
+  .botao { display: block; margin: 30px auto 0; border: 0; background: var(--rosa); color: #fff; font: 800 1rem 'Nunito', sans-serif;
+           padding: 14px 28px; border-radius: 999px; cursor: pointer; box-shadow: 0 6px 18px rgba(232,106,146,.4); }
+  .botao:hover { background: var(--vinho); }
+  #segredo { display: none; text-align: center; font-size: 1.15rem; margin-top: 18px; color: var(--vinho); font-weight: 600; }
+
+  footer { text-align: center; padding: 30px; color: #b07a8c; font-size: .9rem; }
+
+  /* corações flutuando */
+  .coracao { position: fixed; bottom: -40px; color: var(--rosa); opacity: .5; pointer-events: none; z-index: 0; animation: sobe linear forwards; }
+  @keyframes sobe { to { transform: translateY(-115vh) rotate(25deg); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .coracao, .seta { animation: none; display: none; } }
+</style>
+</head>
+<body>
+
+<section class="capa">
+  <h1>Minha princesa Evinha</h1>
+  <p>Angelly Evellyn Vital Leão, este cantinho é seu. Aqui estão guardados os nossos primeiros dias, o que você significa pra mim e tudo o que eu ainda quero viver ao seu lado.</p>
+  <a class="seta" href="#contador" aria-label="Ir para o contador">♥</a>
+</section>
+
+<section id="contador">
+  <h2>Desde aquela mensagem sem querer</h2>
+  <p class="sub">Tempo desde 26 de novembro de 2026, o dia em que a gente começou a conversar</p>
+  <div class="contador" aria-live="off">
+    <div class="caixa"><b id="dias">0</b><span>dias</span></div>
+    <div class="caixa"><b id="horas">0</b><span>horas</span></div>
+    <div class="caixa"><b id="minutos">0</b><span>minutos</span></div>
+    <div class="caixa"><b id="segundos">0</b><span>segundos</span></div>
+  </div>
+  <p class="nota">E contando. Pra sempre.</p>
+  <div class="mini">
+    <div>Desde o primeiro beijo: <b id="desdeEncontro">0</b> dias</div>
+    <div>Desde a nossa primeira saída a dois: <b id="desdeAlmoco">0</b> dias</div>
+    <div>Faltam <b id="faltaAmiv">0</b> dias para o seu dia, 27 de setembro</div>
+  </div>
+</section>
+
+<section>
+  <h2>Contando os dias</h2>
+  <p class="sub">O que vem por aí</p>
+  <div class="eventos">
+    <div class="evento" data-alvo="2027-01-14T00:00">
+      <img src="fotos/1.jpg" alt="" onerror="this.remove()">
+      <h3>Seu acampamento ⛺</h3>
+      <div class="data">14/01/2027</div>
+      <div class="regressiva"><div><b class="d">0</b>dias</div><div><b class="h">0</b>horas</div><div><b class="m">0</b>min</div><div><b class="s">0</b>seg</div></div>
+      <p class="chegou">Chegou o dia! Aproveita muito, princesa.</p>
+    </div>
+    <div class="evento" data-alvo="2027-01-23T17:00">
+      <div class="emoji">🤠🎶</div>
+      <h3>Show de Henrique e Juliano</h3>
+      <div class="data">23/01/2027, às 17h</div>
+      <div class="regressiva"><div><b class="d">0</b>dias</div><div><b class="h">0</b>horas</div><div><b class="m">0</b>min</div><div><b class="s">0</b>seg</div></div>
+      <p class="chegou">É hoje! Bora cantar tudo juntos.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Nossa história</h2>
+  <p class="sub">Pouco tempo, muita certeza</p>
+  <div class="tempo">
+    <div class="momento">
+      <div class="data">26/11/2026</div>
+      <h3>A mensagem mais certeira enviada sem querer</h3>
+      <p>Você me mandou uma mensagem no TikTok sem querer, e a gente começou a conversar. No mesmo dia você ainda "deu a moral" de me seguir no Instagram. Melhor engano da história.</p>
+    </div>
+    <div class="momento">
+      <div class="data">02/12/2026</div>
+      <h3>Primeiro encontro e primeiro beijo</h3>
+      <p>Foram só 10 minutos no banco do carro, e ali veio o nosso primeiro beijo. Pareceu pouco no relógio, mas foi o bastante pra eu saber que queria muito mais.</p>
+    </div>
+    <div class="momento">
+      <div class="data">05/12/2026</div>
+      <h3>Nossa primeira saída a dois</h3>
+      <p>A primeira vez que saímos juntos, num almoço. Uma coisa que eu nunca tinha feito com ninguém, e que fez todo sentido fazer com você.</p>
+    </div>
+    <div class="momento">
+      <div class="data">Defesa do TCC</div>
+      <h3>Comigo até pela tela</h3>
+      <p>Você não pôde estar lá, mas fez questão de acompanhar tudo por chamada de vídeo e vibrou junto comigo no final. Ali eu vi a parceira que você é.</p>
+      <img src="fotos/4.jpg" alt="" onerror="this.remove()">
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Álbum dos nossos momentos</h2>
+  <p class="sub">Os registros que a gente já tem, e os muitos que ainda vêm</p>
+  <div class="album">
+    <figure><img src="fotos/2.jpg" alt="Nós dois no carro"><figcaption>Nosso segundo almoço juntos</figcaption></figure>
+    <figure><img src="fotos/3.jpg" alt="Ela com a cabeça no meu ombro"><figcaption>Domingo com os amigos</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Esse seu jeitinho</h2>
+  <p class="sub">Risonha, espontânea e com a mão na frente da câmera: pare!</p>
+  <video class="video" src="videos/pare.mp4" autoplay muted loop playsinline controls></video>
+</section>
+
+<section>
+  <h2>Nossa história em música</h2>
+  <p class="sub">Tem música que parece que foi escrita pra gente</p>
+  <div class="musicas" id="musicas"></div>
+</section>
+
+<section>
+  <h2>O que você é pra mim</h2>
+  <div class="cartoes">
+    <div class="cartao"><div class="ico">😄</div><p>Você me conquistou com esse jeitinho risonho e espontâneo, mostrando carinho e sinceridade em cada detalhe.</p></div>
+    <div class="cartao"><div class="ico">🤍</div><p>Você me contou seus medos, seus sonhos e seus desejos. Foi aí que eu tive a certeza de que você é a mulher da minha vida.</p></div>
+    <div class="cartao"><div class="ico">🦁</div><p>Por você eu acordo todos os dias motivado, inspirado e pronto pra vencer todos os leões do dia. Até os que não são Leão.</p></div>
+    <div class="cartao"><div class="ico">🤝</div><p>Você chegou na reta final da faculdade e, desde as primeiras mensagens, se mostrou parceira, do tipo que fica do lado sempre.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>O que eu quero com você</h2>
+  <p class="sub">Um relacionamento em que a gente cresça junto</p>
+  <ul class="sonhos">
+    <li>🌟 Apoiar as metas um do outro e sonhar junto</li>
+    <li>✈️ Viajar</li>
+    <li>🌙 Aproveitar nossos momentos a sós</li>
+    <li>🏡 Conquistar as coisas juntos</li>
+    <li>💼 Ter sucesso na carreira</li>
+    <li>👨‍👩‍👧 Formar uma família linda</li>
+    <li>🙏 Estar sempre perto de Deus</li>
+  </ul>
+</section>
+
+<section>
+  <button class="botao" id="btn">Clica aqui, princesa</button>
+  <p id="segredo">Eu te amo. E esse contador lá em cima nunca vai parar. ♥</p>
+</section>
+
+<footer>Feito com carinho para a Angelly Evellyn</footer>
+
+<script>
+  // shortcut: horários no fuso do aparelho; datas sem hora contam a partir da meia-noite.
+  const inicio = new Date(2026, 10, 26), encontro = new Date(2026, 11, 2), almoco = new Date(2026, 11, 5);
+  const DIA = 864e5;
+  const $ = id => document.getElementById(id);
+
+  function proximoAniv(agora) {
+    let a = new Date(agora.getFullYear(), 8, 27);
+    if (a < new Date(agora.getFullYear(), agora.getMonth(), agora.getDate())) a = new Date(agora.getFullYear() + 1, 8, 27);
+    return a;
+  }
+  function atualiza() {
+    const agora = new Date(), ms = Math.max(0, agora - inicio);
+    $('dias').textContent = Math.floor(ms / DIA);
+    $('horas').textContent = Math.floor(ms / 36e5) % 24;
+    $('minutos').textContent = Math.floor(ms / 6e4) % 60;
+    $('segundos').textContent = Math.floor(ms / 1e3) % 60;
+    $('desdeEncontro').textContent = Math.max(0, Math.floor((agora - encontro) / DIA));
+    $('desdeAlmoco').textContent = Math.max(0, Math.floor((agora - almoco) / DIA));
+    const hoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
+    $('faltaAmiv').textContent = Math.round((proximoAniv(agora) - hoje) / DIA);
+  }
+  function regressivas() {
+    document.querySelectorAll('[data-alvo]').forEach(ev => {
+      const ms = new Date(ev.dataset.alvo) - new Date();
+      ev.classList.toggle('passou', ms <= 0);
+      if (ms <= 0) return;
+      ev.querySelector('.d').textContent = Math.floor(ms / DIA);
+      ev.querySelector('.h').textContent = Math.floor(ms / 36e5) % 24;
+      ev.querySelector('.m').textContent = Math.floor(ms / 6e4) % 60;
+      ev.querySelector('.s').textContent = Math.floor(ms / 1e3) % 60;
+    });
+  }
+  atualiza(); regressivas(); setInterval(() => { atualiza(); regressivas(); }, 1000);
+
+  // Cada capítulo: um pedaço da nossa história e, depois, o trecho da música.
+  // trecho vazio: o capítulo aparece só com o texto. titulo vazio: o capítulo não aparece.
+  // youtube = id do vídeo; inicio/fim = onde o trecho começa e termina no vídeo ('m:ss'). fim vazio: toca até o final.
+  const CAPITULOS = [
+    { texto: 'Tudo começou com uma mensagem que você mandou sem querer. Ninguém planejou, ninguém avisou. Você simplesmente chegou e mudou tudo.',
+      titulo: 'Sem Avisar', artista: 'Henrique & Juliano', trecho: '', youtube: '6y_jUGKOKoo', inicio: '0:18', fim: '0:58' },
+    { texto: 'Depois vieram as conversas até tarde, o primeiro beijo no carro, a primeira saída. E eu ali, já apaixonado, sem saber direito o que a gente era.',
+      titulo: 'Como É Que a Gente Fica', artista: 'Henrique & Juliano', trecho: '', youtube: 'BA0x0ScUAvQ', inicio: '0:48', fim: '1:22' },
+    { texto: 'Em poucos dias você já era parte da minha rotina e do meu coração. Foi tudo muito rápido, e mesmo assim tudo pareceu certo, como se eu já soubesse que era pra sempre.',
+      titulo: 'Pra Sempre Com Você', artista: 'Jorge & Mateus', trecho: '', youtube: 'VWRkQARH-9o', inicio: '0:05', fim: '' },
+    { texto: 'Mas quando eu percebi o que eu sentia, não teve dúvida. Eu não queria só conversar, eu queria você do meu lado. Por isso, já deixo o recado:',
+      titulo: 'Vidinha de Balada', artista: 'Henrique & Juliano',
+      trecho: 'Vai namorar comigo sim… se reclamar, vai casar também', youtube: 'PnAMEe0GGG8', inicio: '0:34', fim: '1:07' },
+    { texto: 'Você me contou seus medos, seus sonhos e seus desejos, e eu tive a certeza: é você que eu quero na minha vida.',
+      titulo: 'Vem Pra Minha Vida', artista: 'Henrique & Juliano', trecho: '', youtube: 'r73ANL4ecnE', inicio: '0:09', fim: '' },
+    { texto: 'E pode se preparar, porque é assim que eu vou cuidar de você: bilhete no espelho dizendo que eu te amo, mensagem de bom dia, carinho nos detalhes e surpresa quando você menos esperar. Pode me chamar do que quiser, eu assumo:',
+      titulo: 'Romântico', artista: 'Henrique & Juliano',
+      trecho: 'Sou um bobo romântico, sou um louco romântico', youtube: 'aR-V1qi_W_M', inicio: '0:05', fim: '' },
+    { texto: 'Você chegou na reta final da faculdade e virou o meu motivo pra acordar inspirado, pronto pra vencer todos os leões do dia. E não é coincidência que a sua música preferida fale disso.',
+      titulo: 'Leão do Dia', artista: 'João Gomes', trecho: '', youtube: 'OnvPdA9gIcM', inicio: '0:00', fim: '' },
+    { texto: 'Do seu lado, até um almoço simples ou um domingo com os amigos vira um lugar só nosso.',
+      titulo: 'Céu Particular', artista: 'Henrique & Juliano', trecho: '', youtube: '5kMZQeDMXyg', inicio: '0:00', fim: '' },
+    { texto: 'Pra mim você é a flor mais linda do jardim. E daqui pra frente eu quero te mostrar todo o amor que existe: viajar, conquistar as coisas juntos, formar uma família linda e estar sempre perto de Deus.',
+      titulo: 'Flor e o Beija-Flor', artista: 'Henrique & Juliano part. Marília Mendonça', trecho: '', youtube: 'LmRrLl8aLfE', inicio: '0:23', fim: '1:06' },
+  ];
+  const seg = t => t ? t.split(':').reduce((a, b) => a * 60 + +b, 0) : 0;
+  $('musicas').innerHTML = CAPITULOS.filter(c => c.titulo).map(c => `<div class="musica"><p>${c.texto}</p>
+      ${c.trecho ? `<blockquote>${c.trecho}</blockquote>` : ''}
+      <div class="artista">♪ ${c.titulo} · ${c.artista}</div>
+      ${c.youtube ? `<button class="yt" data-id="${c.youtube}" data-ini="${seg(c.inicio)}" data-fim="${seg(c.fim)}" aria-label="Tocar ${c.titulo}"
+        style="background-image:url(https://i.ytimg.com/vi/${c.youtube}/hqdefault.jpg)"><span>▶</span></button>` : ''}</div>`).join('');
+  // Carrega o vídeo só no clique, já no trecho escolhido.
+  document.querySelectorAll('.yt').forEach(b => b.onclick = () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0&start=${b.dataset.ini}` + (+b.dataset.fim ? `&end=${b.dataset.fim}` : '');
+    f.allow = 'autoplay; encrypted-media'; f.allowFullscreen = true; f.title = b.getAttribute('aria-label');
+    b.replaceWith(f);
+  });
+
+  function coracao() {
+    const c = document.createElement('div');
+    c.className = 'coracao'; c.textContent = '♥';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.fontSize = 12 + Math.random() * 22 + 'px';
+    c.style.animationDuration = 7 + Math.random() * 6 + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 14000);
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(coracao, 900);
+
+  $('btn').onclick = () => { $('segredo').style.display = 'block'; for (let i = 0; i < 25; i++) setTimeout(coracao, i * 60); };
+</script>
+</body>
+</html>
