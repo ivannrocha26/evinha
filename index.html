@@ -32,24 +32,47 @@
   .mini { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
   .mini div { background: var(--rosa-claro); border-radius: 999px; padding: 8px 18px; font-size: .95rem; }
 
-  /* linha do tempo */
-  .tempo { position: relative; margin-top: 36px; }
-  .tempo::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: var(--rosa-claro); transform: translateX(-50%); }
-  .momento { position: relative; width: 50%; padding: 0 34px 44px; }
-  .momento:nth-child(odd) { left: 0; text-align: right; }
-  .momento:nth-child(even) { left: 50%; }
-  .momento::after { content: '♥'; position: absolute; top: 0; color: var(--rosa); font-size: 1.4rem; background: var(--creme); }
-  .momento:nth-child(odd)::after { right: -10px; }
-  .momento:nth-child(even)::after { left: -10px; }
   .data { font-weight: 800; color: var(--rosa); }
-  .momento h3 { margin: 2px 0 6px; color: var(--vinho); }
-  .momento img { width: 100%; max-height: 420px; object-fit: cover; object-position: center 35%; border-radius: 14px; margin-top: 10px; box-shadow: 0 6px 18px rgba(0,0,0,.1); }
+
+  /* nossa história: carrossel lateral */
+  .carrossel { position: relative; display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+               margin: 30px -22px 0; padding: 14px calc(50% - min(170px, 41vw)) 26px; scrollbar-width: none; outline: none; align-items: center;
+               -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+               mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); }
+  .carrossel::-webkit-scrollbar { display: none; }
+  .momento { flex: 0 0 min(340px, 82vw); scroll-snap-align: center; background: #fff; border-radius: 24px; overflow: hidden;
+             box-shadow: 0 10px 28px rgba(232,106,146,.2); transform: scale(.92); opacity: .55; transition: transform .45s, opacity .45s; }
+  .momento.ativo { transform: scale(1); opacity: 1; }
+  .momento .topo { background: linear-gradient(135deg, #ffd6e3, var(--rosa-claro)); padding: 22px 22px 16px; position: relative; }
+  .momento .ico { font-size: 2.6rem; line-height: 1; }
+  .momento .passo { position: absolute; top: 18px; right: 20px; font-size: .78rem; font-weight: 800; letter-spacing: .08em; color: var(--vinho); opacity: .6; }
+  .momento .data { display: inline-block; margin-top: 10px; background: #fff; border-radius: 999px; padding: 3px 12px; font-size: .85rem; }
+  .momento .corpo { padding: 18px 22px 24px; }
+  .momento h3 { margin: 0 0 8px; color: var(--vinho); line-height: 1.3; }
+  .momento p { margin: 0; }
+  .momento img { width: 100%; height: 240px; object-fit: cover; object-position: center 35%; border-radius: 14px; margin-top: 14px; }
+  .momento.fim .topo { background: linear-gradient(135deg, var(--rosa), var(--vinho)); color: #fff; }
+  .momento.fim .passo { color: #fff; }
+  .nav-historia { display: flex; align-items: center; justify-content: center; gap: 16px; }
+  .nav-historia button.seta-h { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--rosa); font-size: 1.4rem;
+                                cursor: pointer; box-shadow: 0 4px 14px rgba(232,106,146,.25); transition: opacity .3s; }
+  .nav-historia button.seta-h:disabled { opacity: .3; cursor: default; }
+  .pontos { display: flex; gap: 8px; }
+  .pontos button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 999px; background: var(--rosa-claro); cursor: pointer; transition: width .3s, background .3s; }
+  .pontos button.ativo { width: 28px; background: var(--rosa); }
+  .dica { text-align: center; font-size: .85rem; color: #b07a8c; margin: 10px 0 0; }
   @media (max-width: 640px) {
-    .tempo::before { left: 10px; }
-    .momento, .momento:nth-child(even) { width: 100%; left: 0; text-align: left; padding: 0 0 36px 36px; }
-    .momento::after, .momento:nth-child(odd)::after, .momento:nth-child(even)::after { left: 0; right: auto; }
     .contador { grid-template-columns: repeat(2, 1fr); }
   }
+  @media (prefers-reduced-motion: reduce) { .carrossel { scroll-behavior: auto; } .momento { transition: none; } }
+
+  /* a menina que eu admiro */
+  .admiro-caixa { background: #fff; border-radius: 24px; padding: 30px 28px; margin-top: 26px; box-shadow: 0 10px 30px rgba(122,35,64,.12);
+                  border-top: 6px solid var(--rosa); font-size: 1.08rem; }
+  .admiro-caixa p { margin: 0 0 14px; }
+  .admiro-caixa p:last-of-type { margin-bottom: 0; }
+  .qualidades { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+  .qualidades span { background: var(--rosa-claro); color: var(--vinho); font-weight: 800; border-radius: 999px; padding: 8px 16px; font-size: .95rem; }
 
   /* cartões */
   .cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 28px; }
@@ -92,6 +115,31 @@
   .botao:hover { background: var(--vinho); }
   #segredo { display: none; text-align: center; font-size: 1.15rem; margin-top: 18px; color: var(--vinho); font-weight: 600; }
 
+  /* frase: ela é */
+  .frase { text-align: center; }
+  .frase blockquote { margin: 0 auto; max-width: 640px; background: #fff; border-radius: 24px; padding: 36px 28px;
+                      box-shadow: 0 10px 30px rgba(122,35,64,.12); }
+  .frase p { margin: 6px 0; font-size: clamp(1.05rem, 3.2vw, 1.3rem); }
+  .frase em { font-family: 'Great Vibes', cursive; font-style: normal; font-weight: 400; font-size: 1.6em; color: var(--rosa); margin-right: 4px; }
+  .frase p:last-child { margin-top: 16px; font-weight: 800; color: var(--vinho); font-size: clamp(1.2rem, 4vw, 1.55rem); }
+
+  /* mensagem do dia */
+  .msg-dia { margin-top: 30px; max-width: 560px; background: #fff; border-radius: 22px; padding: 20px 24px;
+             box-shadow: 0 8px 26px rgba(232,106,146,.25); border: 2px dashed var(--rosa-claro); }
+  .msg-dia .tag { display: block; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--rosa); }
+  .msg-dia p { margin: 8px 0 0; font-size: 1.1rem; color: var(--vinho); }
+  .envelope { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; background: rgba(122,35,64,.45); backdrop-filter: blur(3px); }
+  .envelope[hidden] { display: none; }
+  .env-caixa { background: var(--creme); border-radius: 26px; padding: 34px 26px 28px; max-width: 440px; width: 100%; text-align: center;
+               box-shadow: 0 20px 50px rgba(0,0,0,.25); animation: surge .5s ease-out; }
+  .env-ico { font-size: 3.6rem; animation: pula 1.6s infinite; }
+  .env-caixa h2 { font-size: clamp(2rem, 7vw, 2.6rem); line-height: 1.2; margin-top: 8px; }
+  .env-caixa .env-texto { display: none; font-size: 1.15rem; color: var(--vinho); margin: 14px 0 0; }
+  .envelope.aberto .env-texto { display: block; animation: surge .5s ease-out; }
+  .envelope.aberto .env-ico { animation: none; }
+  .env-caixa .botao { margin-top: 22px; }
+  @keyframes surge { from { transform: scale(.85); opacity: 0; } }
+
   footer { text-align: center; padding: 30px; color: #b07a8c; font-size: .9rem; }
 
   /* corações flutuando */
@@ -105,6 +153,10 @@
 <section class="capa">
   <h1>Minha princesa Evinha</h1>
   <p>Angelly Evellyn Vital Leão, este cantinho é seu. Aqui estão guardados os nossos primeiros dias, o que você significa pra mim e tudo o que eu ainda quero viver ao seu lado.</p>
+  <div class="msg-dia">
+    <span class="tag">💌 Mensagem de hoje · <span id="msgData"></span></span>
+    <p id="msgTexto"></p>
+  </div>
   <a class="seta" href="#contador" aria-label="Ir para o contador">♥</a>
 </section>
 
@@ -149,29 +201,50 @@
 <section>
   <h2>Nossa história</h2>
   <p class="sub">Pouco tempo, muita certeza</p>
-  <div class="tempo">
-    <div class="momento">
-      <div class="data">26/11/2026</div>
-      <h3>A mensagem mais certeira enviada sem querer</h3>
-      <p>Você me mandou uma mensagem no TikTok sem querer, e a gente começou a conversar. No mesmo dia você ainda "deu a moral" de me seguir no Instagram. Melhor engano da história.</p>
-    </div>
-    <div class="momento">
-      <div class="data">02/12/2026</div>
-      <h3>Primeiro encontro e primeiro beijo</h3>
-      <p>Foram só 10 minutos no banco do carro, e ali veio o nosso primeiro beijo. Pareceu pouco no relógio, mas foi o bastante pra eu saber que queria muito mais.</p>
-    </div>
-    <div class="momento">
-      <div class="data">05/12/2026</div>
-      <h3>Nossa primeira saída a dois</h3>
-      <p>A primeira vez que saímos juntos, num almoço. Uma coisa que eu nunca tinha feito com ninguém, e que fez todo sentido fazer com você.</p>
-    </div>
-    <div class="momento">
-      <div class="data">Defesa do TCC</div>
-      <h3>Comigo até pela tela</h3>
-      <p>Você não pôde estar lá, mas fez questão de acompanhar tudo por chamada de vídeo e vibrou junto comigo no final. Ali eu vi a parceira que você é.</p>
-      <img src="fotos/4.jpg" alt="" onerror="this.remove()">
-    </div>
+  <div class="carrossel" id="carrossel" tabindex="0" aria-label="Nossa história, arraste para o lado">
+    <article class="momento">
+      <div class="topo"><div class="ico">💬</div><span class="passo"></span><div class="data">26/11/2026</div></div>
+      <div class="corpo">
+        <h3>A mensagem mais certeira enviada sem querer</h3>
+        <p>Você me mandou uma mensagem no TikTok sem querer, e a gente começou a conversar. No mesmo dia você ainda "deu a moral" de me seguir no Instagram. Melhor engano da história.</p>
+      </div>
+    </article>
+    <article class="momento">
+      <div class="topo"><div class="ico">💋</div><span class="passo"></span><div class="data">02/12/2026</div></div>
+      <div class="corpo">
+        <h3>Primeiro encontro e primeiro beijo</h3>
+        <p>Foram só 10 minutos no banco do carro, e ali veio o nosso primeiro beijo. Pareceu pouco no relógio, mas foi o bastante pra eu saber que queria muito mais.</p>
+      </div>
+    </article>
+    <article class="momento">
+      <div class="topo"><div class="ico">🍽️</div><span class="passo"></span><div class="data">05/12/2026</div></div>
+      <div class="corpo">
+        <h3>Nossa primeira saída a dois</h3>
+        <p>A primeira vez que saímos juntos, num almoço. Uma coisa que eu nunca tinha feito com ninguém, e que fez todo sentido fazer com você.</p>
+      </div>
+    </article>
+    <article class="momento">
+      <div class="topo"><div class="ico">🎓</div><span class="passo"></span><div class="data">Defesa do TCC</div></div>
+      <div class="corpo">
+        <h3>Comigo até pela tela</h3>
+        <p>Você não pôde estar lá, mas fez questão de acompanhar tudo por chamada de vídeo e vibrou junto comigo no final. Ali eu vi a parceira que você é.</p>
+        <img src="fotos/4.jpg" alt="" onerror="this.remove()">
+      </div>
+    </article>
+    <article class="momento fim">
+      <div class="topo"><div class="ico">✍️</div><span class="passo"></span><div class="data">Continua…</div></div>
+      <div class="corpo">
+        <h3>Os próximos capítulos a gente escreve junto</h3>
+        <p>O seu acampamento, o show de Henrique &amp; Juliano, as viagens, as conquistas de cada um e tudo o que ainda vem. Essa história só tá começando.</p>
+      </div>
+    </article>
   </div>
+  <div class="nav-historia">
+    <button class="seta-h" id="antHist" aria-label="Momento anterior">‹</button>
+    <div class="pontos" id="pontos"></div>
+    <button class="seta-h" id="proxHist" aria-label="Próximo momento">›</button>
+  </div>
+  <p class="dica">Arraste pro lado →</p>
 </section>
 
 <section>
@@ -206,6 +279,29 @@
 </section>
 
 <section>
+  <h2>A menina que eu admiro</h2>
+  <p class="sub">Esforçada, dedicada e dona do próprio caminho</p>
+  <div class="admiro-caixa">
+    <p>Tem uma coisa em você que eu admiro demais: o quanto você é <b>esforçada</b>. Você não espera as coisas caírem do céu. Você levanta, corre atrás e faz acontecer, até nos dias mais cansativos.</p>
+    <p>Você é <b>dedicada</b> em tudo o que se propõe a fazer, e luta pra conquistar a sua <b>independência</b> com o seu próprio esforço. Isso é lindo de ver, e me inspira todos os dias.</p>
+    <p>Eu faço questão que todo mundo saiba disso. E quero estar do seu lado aplaudindo cada conquista, sabendo que o mérito é todo seu.</p>
+    <div class="qualidades">
+      <span>💪 Esforçada</span><span>📚 Dedicada</span><span>🗝️ Independente</span><span>🌟 Determinada</span>
+    </div>
+  </div>
+</section>
+
+<section class="frase">
+  <blockquote>
+    <p><em>Ela é</em> a mulher que eu espero a mensagem,</p>
+    <p><em>ela é</em> a mulher que eu sinto falta o tempo todo,</p>
+    <p><em>ela é</em> a mulher que faz o tempo passar rápido,</p>
+    <p><em>ela é</em> a mulher que eu penso antes de dormir,</p>
+    <p><em>ela é</em> a mulher da minha vida.</p>
+  </blockquote>
+</section>
+
+<section>
   <h2>O que eu quero com você</h2>
   <p class="sub">Um relacionamento em que a gente cresça junto</p>
   <ul class="sonhos">
@@ -225,6 +321,15 @@
 </section>
 
 <footer>Feito com carinho para a Angelly Evellyn</footer>
+
+<div class="envelope" id="envelope" role="dialog" aria-modal="true" aria-labelledby="envTitulo" hidden>
+  <div class="env-caixa">
+    <div class="env-ico">💌</div>
+    <h2 id="envTitulo">Tem mensagem nova pra você</h2>
+    <p class="env-texto" id="envTexto"></p>
+    <button class="botao" id="envBotao">Abrir, princesa</button>
+  </div>
+</div>
 
 <script>
   // shortcut: horários no fuso do aparelho; datas sem hora contam a partir da meia-noite.
@@ -312,6 +417,200 @@
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(coracao, 900);
 
   $('btn').onclick = () => { $('segredo').style.display = 'block'; for (let i = 0; i < 25; i++) setTimeout(coracao, i * 60); };
+
+  // Nossa história: carrossel lateral (arrastar, setas, bolinhas e teclado).
+  const trilho = $('carrossel'), momentos = [...trilho.querySelectorAll('.momento')];
+  let atual = 0;
+  momentos.forEach((m, i) => {
+    m.querySelector('.passo').textContent = `${i + 1} de ${momentos.length}`;
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', `Ir para o momento ${i + 1}`);
+    b.onclick = () => vaiPara(i);
+    $('pontos').appendChild(b);
+  });
+  const pontos = [...$('pontos').children];
+  function vaiPara(i) {
+    const m = momentos[Math.max(0, Math.min(momentos.length - 1, i))];
+    trilho.scrollTo({ left: m.offsetLeft - (trilho.clientWidth - m.offsetWidth) / 2 });
+  }
+  function marcaAtual() {
+    const meio = trilho.scrollLeft + trilho.clientWidth / 2;
+    let melhor = 0, dist = Infinity;
+    momentos.forEach((m, i) => { const d = Math.abs(m.offsetLeft + m.offsetWidth / 2 - meio); if (d < dist) { dist = d; melhor = i; } });
+    atual = melhor;
+    momentos.forEach((m, i) => m.classList.toggle('ativo', i === atual));
+    pontos.forEach((p, i) => p.classList.toggle('ativo', i === atual));
+    $('antHist').disabled = atual === 0;
+    $('proxHist').disabled = atual === momentos.length - 1;
+  }
+  trilho.addEventListener('scroll', () => requestAnimationFrame(marcaAtual), { passive: true });
+  window.addEventListener('resize', marcaAtual);
+  $('antHist').onclick = () => vaiPara(atual - 1);
+  $('proxHist').onclick = () => vaiPara(atual + 1);
+  trilho.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); vaiPara(atual + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); vaiPara(atual - 1); }
+  });
+  marcaAtual();
+
+  // Mensagem do dia: uma por dia, em sequência, sem repetir até acabar a lista (aí recomeça).
+  // Datas especiais (DATAS_ESPECIAIS e o dia 26 de cada mês) passam na frente da lista.
+  // Pra testar outro dia: abra o site com ?dia=2027-01-23 no final do endereço.
+  const MENSAGENS = [
+    'Bom dia, princesa. Se hoje ficar pesado, lembra: tem alguém aqui torcendo por você em cada passo.',
+    'Eu ainda agradeço todo dia por aquela mensagem que você mandou sem querer. Foi o acaso mais certeiro da minha vida.',
+    'Você tem o sorriso que muda o meu dia inteiro. Sorri hoje, que de longe eu sinto.',
+    'Hoje eu só quero te lembrar de uma coisa simples: eu te escolho. Hoje e todos os outros dias.',
+    'Eu admiro demais o quanto você é esforçada. Você corre atrás de tudo, e eu tenho muito orgulho disso.',
+    'Aqueles 10 minutos no carro ainda passam na minha cabeça como filme. Mal posso esperar pelos próximos.',
+    'Vai lá e vence os leões de hoje, Evinha. Eu tô do seu lado em todos eles.',
+    'Se eu pudesse, eu te mandava um abraço por esta tela. Como não dá, fica guardado pra quando eu te ver.',
+    'Você é a primeira pessoa que eu penso quando acordo e a última antes de dormir. E eu gosto que seja assim.',
+    'Obrigado por ser essa parceira que vibra comigo até pela tela do celular.',
+    'Tem gente que procura a vida toda. Eu achei você no TikTok, sem nem procurar.',
+    'Hoje é dia de lembrar que você é linda, inteligente e muito mais forte do que imagina.',
+    'Nenhum dia é comum quando tem mensagem sua no meu celular.',
+    'Eu quero ser o seu lugar tranquilo, aquele pra onde você corre quando o mundo cansa.',
+    'Pode ter certeza: o meu coração já tem nome, e é o seu.',
+    'Que Deus abençoe o seu dia e guarde cada passo seu. Eu peço isso por você todos os dias.',
+    'Você não precisa ser perfeita pra mim. Você só precisa ser você, risonha e espontânea do jeitinho que é.',
+    'Já pensou em tudo que a gente ainda vai viver? Eu penso. E sorrio sozinho.',
+    'Princesa, hoje eu tô com saudade. Pra variar.',
+    'Cada passo que você dá rumo à sua independência é uma conquista sua, e eu tô aqui aplaudindo de pé.',
+    'O seu "pare!" com a mão na frente da câmera é a coisa mais fofa que existe. Não para não.',
+    'Se o dia tiver difícil, respira fundo. Você não tá sozinha, nunca mais.',
+    'Eu gosto de você em cada detalhe: no jeito de rir, de falar, de contar as coisas.',
+    'Com você o tempo passa rápido demais. Eu queria mais horas no dia só pra gastar contigo.',
+    'Hoje eu queria só te dizer: tenho muito orgulho da mulher que você é.',
+    'Seus sonhos também são meus agora. Conta comigo pra correr atrás de cada um.',
+    'Você é a flor mais linda do jardim, e eu sou o beija-flor que não sai de perto.',
+    'Que hoje seja leve, que seja bom e que termine com uma mensagem minha te esperando.',
+    'Eu não sei o que eu fiz pra merecer você, mas vou passar a vida tentando continuar merecendo.',
+    'Cada conversa nossa até tarde vale cada minuto de sono perdido.',
+    'Lembra daquele almoço? Foi a primeira vez que eu saí assim com alguém. Fez todo sentido ser com você.',
+    'Você me deixa bobo, e eu nem faço questão de disfarçar. Sou um bobo romântico mesmo.',
+    'Hoje é mais um dia pra eu te lembrar: você é a mulher da minha vida.',
+    'Toma água, come direitinho e lembra que alguém aqui é louco por você.',
+    'Eu quero viajar o mundo com você, mas qualquer lugar já vira especial se você estiver junto.',
+    'A sua risada devia ser patrimônio. Me manda um áudio rindo hoje?',
+    'Você chegou de mansinho e tomou conta de tudo. Pode ficar, é seu.',
+    'Obrigado por confiar em mim os seus medos. Eu vou cuidar deles com todo carinho.',
+    'Hoje eu agradeci a Deus por você. De novo.',
+    'A melhor parte do meu dia ainda é a hora que você aparece.',
+    'Se eu tivesse que escolher de novo, eu escolhia você mil vezes. Sem pensar.',
+    'Você é a minha notificação preferida.',
+    'Fecha o olho e imagina a gente daqui a alguns anos, numa casinha nossa. Eu já imaginei.',
+    'Não importa quão corrido esteja o dia: eu sempre tenho tempo pra você.',
+    'Você faz eu querer ser alguém melhor todos os dias.',
+    'Dedicação tem nome e sobrenome, e é o seu. Que orgulho de você, princesa.',
+    'Bom dia pra mulher mais linda que eu conheço.',
+    'Princesa, o seu lugar é do meu lado. Já tá reservado.',
+    'Eu quero te ver feliz, e se eu puder ser parte disso, melhor ainda.',
+    'Hoje eu tô ouvindo Henrique e Juliano, e adivinha em quem eu tô pensando.',
+    'A gente começou rápido, mas eu não tenho pressa nenhuma de acabar. Quero pra sempre.',
+    'Você é paz no meio da correria.',
+    'Se precisar de colo, ombro ou abraço, já sabe o endereço.',
+    'Eu amo quando você me conta do seu dia, até os detalhes mais pequenos.',
+    'Cada dia contigo é um dia que eu quero guardar.',
+    'Quero ser o motivo de pelo menos um sorriso seu hoje. Missão aceita?',
+    'Você não faz ideia do quanto é especial. Então eu vou te lembrar todo dia.',
+    'Saudade é o nome do que eu sinto quando você não tá por perto. Ou seja, quase sempre.',
+    'Que tudo que você plantar hoje dê fruto, princesa. Você merece tudo de bom.',
+    'O meu coração dispara quando o seu nome aparece na tela. Ainda. Sempre.',
+    'Eu não preciso de muita coisa: um almoço, uma conversa e você do lado.',
+    'Você é o meu "deu certo" preferido.',
+    'Hoje é dia de se olhar no espelho e ver o que eu vejo: uma mulher incrível.',
+    'Quero aprender tudo sobre você: o que te faz rir, o que te emociona, o que te faz sonhar.',
+    'Pode contar comigo pro que der e vier. Isso não é frase de efeito, é promessa.',
+    'Você me fez acreditar que dá pra se apaixonar rápido e ter certeza mesmo assim.',
+    'Se alguém perguntar por que eu tô sorrindo, a resposta é você.',
+    'Considera esta mensagem o bilhete no seu espelho de hoje: eu te amo.',
+    'Até o dia mais cinza fica colorido quando você me manda um "oi".',
+    'Que Deus continue escrevendo a nossa história. Até aqui ela tá linda.',
+    'Você é a parceira que eu pedi em oração.',
+    'Nos dias cansativos, lembra: tudo o que você tá construindo é com o seu esforço, e ninguém tira isso de você.',
+    'Me espera, que hoje tem mensagem de boa noite caprichada.',
+    'Seja gentil com você hoje, do jeitinho que você é com todo mundo.',
+    'Já te disse hoje que você é linda? Então: você é linda.',
+    'A gente ainda tem tanta foto pra tirar, tanto lugar pra conhecer e tanta risada pra dar.',
+    'Eu adoro o seu jeito sincero. Com você eu sei que é tudo de verdade.',
+    'Você mudou a minha rotina, os meus planos e o meu coração. E melhorou os três.',
+    'Quando eu digo que você é a mulher da minha vida, eu tô falando muito sério.',
+    'Hoje eu quero que você se sinta abraçada, mesmo de longe.',
+    'O que eu mais quero é construir as coisas junto com você, passo a passo.',
+    'Você é a minha resposta preferida pra pergunta "o que te faz feliz?".',
+    'Não tem distância nem correria que diminua o que eu sinto.',
+    'Prometo te fazer rir nos dias bons e te segurar nos dias ruins.',
+    'Se o céu é particular, o meu tem o seu nome.',
+    'Obrigado por ter chegado na minha vida na hora certa.',
+    'Você não é só a mulher que eu amo, é a minha melhor amiga também.',
+    'Vai ter dia que eu vou errar, mas nunca vai ter dia em que eu não vou te amar.',
+    'Eu quero estar na primeira fila de todas as suas conquistas.',
+    'Uma mulher que corre atrás dos próprios sonhos e quer ser dona da própria vida. É por isso também que eu sou louco por você.',
+    'Seu abraço é o melhor lugar do mundo. Já reservei o próximo.',
+    'Hoje é um bom dia pra te dizer que eu sou muito grato por você existir.',
+    'A gente combina até no silêncio.',
+    'Princesa, você é o meu melhor plano.',
+    'Cuida de você hoje. Você é muito importante pra mim.',
+    'Um dia a gente vai lembrar rindo de como tudo começou: com uma mensagem sem querer.',
+    'A cada dia que passa eu tenho mais certeza: é você.',
+    'Não deixa ninguém apagar esse seu brilho. Ele é uma das coisas mais lindas em você.',
+    'Com você eu aprendi que o amor pode ser leve e intenso ao mesmo tempo.',
+    'Hoje eu queria um minuto do seu lado. Só um. Mas aceito o dia inteiro também.',
+    'Se você tá lendo isso, saiba que eu tô pensando em você agora mesmo.',
+    'Que o seu dia seja tão lindo quanto o seu sorriso. Difícil, eu sei.',
+    'Você me ensinou que amor de verdade mora nos pequenos detalhes.',
+    'Meu coração tem casa, e ela tem o seu nome na porta.',
+    'Volta amanhã, que tem mais. Todo dia vai ter uma nova, porque todo dia eu te amo de um jeito novo.',
+  ];
+  // Chave 'MM-DD' vale todo ano; 'AAAA-MM-DD' vale só naquele dia.
+  const DATAS_ESPECIAIS = {
+    '09-27': 'Feliz aniversário, minha princesa! 🎂 Hoje o mundo ganhou você, e eu ganhei o melhor presente sem nem ser o meu dia. Que Deus te dê tudo o que o seu coração deseja. Eu te amo.',
+    '11-26': 'Hoje faz mais um ano daquela mensagem que você mandou sem querer. Melhor engano da história, e eu vou comemorar ele pra sempre.',
+    '12-02': 'Hoje é aniversário do nosso primeiro beijo, naqueles 10 minutos no carro. Pareceu pouco, mas foi ali que eu soube.',
+    '12-05': 'Faz mais um ano da nossa primeira saída a dois. Um almoço simples que virou um dos dias mais importantes da minha vida.',
+    '12-24': 'Feliz véspera de Natal, princesa. Que o seu coração esteja cheio de paz hoje. O meu está, porque tem você.',
+    '12-25': 'Feliz Natal, Evinha! 🎄 O meu presente esse ano chegou adiantado, em novembro, por uma mensagem sem querer.',
+    '12-31': 'Último dia do ano. Obrigado por ter feito ele terminar do jeito mais bonito possível. O próximo é todo nosso.',
+    '01-01': 'Feliz Ano Novo, minha princesa! 🎆 Que esse ano venha cheio de conquistas, viagens, risadas e muito de nós dois.',
+    '06-12': 'Feliz Dia dos Namorados! ❤️ Não existe data no calendário que dê conta do quanto eu te amo, mas hoje eu vou tentar.',
+    '2027-01-14': 'Hoje é o dia do seu acampamento! ⛺ Aproveita cada momento, se diverte muito e volta com muita história pra me contar. Vou sentir saudade.',
+    '2027-01-23': 'HOJE É DIA DE HENRIQUE E JULIANO! 🤠🎶 Prepara a voz, porque eu vou cantar todas olhando pra você.',
+  };
+  const pad = n => String(n).padStart(2, '0');
+  function mensagemDoDia(d) {
+    const y = d.getFullYear(), m = d.getMonth(), dia = d.getDate();
+    const mmdd = `${pad(m + 1)}-${pad(dia)}`;
+    if (DATAS_ESPECIAIS[`${y}-${mmdd}`]) return DATAS_ESPECIAIS[`${y}-${mmdd}`];
+    const aniversariosNossos = ['11-26', '12-02', '12-05']; // só a partir de 2027
+    if (DATAS_ESPECIAIS[mmdd] && (y > 2026 || !aniversariosNossos.includes(mmdd))) return DATAS_ESPECIAIS[mmdd];
+    const meses = (y - 2026) * 12 + m - 10;
+    if (dia === 26 && meses > 0) return `Hoje faz ${meses} ${meses === 1 ? 'mês' : 'meses'} daquela mensagem sem querer. ${meses === 1 ? 'Um mês' : `${meses} meses`} de você mudando a minha vida pra melhor. E é só o começo.`;
+    const n = Math.round((Date.UTC(y, m, dia) - Date.UTC(2026, 11, 15)) / DIA);
+    return MENSAGENS[((n % MENSAGENS.length) + MENSAGENS.length) % MENSAGENS.length];
+  }
+  const teste = new URLSearchParams(location.search).get('dia');
+  const hojeMsg = teste ? new Date(teste + 'T12:00') : new Date();
+  const textoHoje = mensagemDoDia(hojeMsg);
+  $('msgTexto').textContent = textoHoje;
+  $('msgData').textContent = hojeMsg.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('envTexto').textContent = textoHoje;
+
+  // O envelope abre sozinho na primeira visita de cada dia.
+  const chaveDia = `msg-vista-${hojeMsg.toDateString()}`;
+  let jaViu = false;
+  try { jaViu = !teste && localStorage.getItem(chaveDia) === '1'; } catch (e) {}
+  if (!jaViu) $('envelope').hidden = false;
+  $('envBotao').onclick = () => {
+    const env = $('envelope');
+    if (!env.classList.contains('aberto')) {
+      env.classList.add('aberto');
+      $('envTitulo').textContent = 'Sua mensagem de hoje';
+      $('envBotao').textContent = 'Fechar';
+      for (let i = 0; i < 18; i++) setTimeout(coracao, i * 70);
+      try { localStorage.setItem(chaveDia, '1'); } catch (e) {}
+    } else env.hidden = true;
+  };
 </script>
 </body>
 </html>
