@@ -321,6 +321,12 @@
 </section>
 
 <section>
+  <h2>Música do dia</h2>
+  <p class="sub" id="musicaDiaData"></p>
+  <div class="musica" id="musicaDia"></div>
+</section>
+
+<section>
   <h2>Nossa história em música</h2>
   <p class="sub">Tem música que parece que foi escrita pra gente</p>
   <div class="musicas" id="musicas"></div>
@@ -487,6 +493,40 @@
       titulo: 'Flor e o Beija-Flor', artista: 'Henrique & Juliano part. Marília Mendonça', trecho: '', youtube: 'LmRrLl8aLfE', inicio: '0:23', fim: '1:06' },
   ];
   const seg = t => t ? t.split(':').reduce((a, b) => a * 60 + +b, 0) : 0;
+  // Música do dia: uma por dia, em sequência; quando a lista acaba, recomeça.
+  // Pra testar outro dia: ?dia=2027-01-23 no final do endereço (o mesmo da mensagem do dia).
+  const MUSICAS_DIA = [
+    { titulo: 'Inesperado', artista: 'Jorge & Mateus', youtube: 'ghFocBG78FA', porque: 'Ninguém planejou a gente. Simplesmente aconteceu, e foi a melhor surpresa da minha vida.' },
+    { titulo: 'Os Anjos Cantam', artista: 'Jorge & Mateus', youtube: 'ICS6uKC93w0', porque: 'Pra lembrar que Deus está no meio da nossa história desde o primeiro dia.' },
+    { titulo: 'Amei Te Ver', artista: 'Tiago Iorc', youtube: 'W62-ZG9tPpI', porque: 'Aqueles 10 minutos no carro foram pouco tempo, mas meu coração já tinha escolhido.' },
+    { titulo: 'Sosseguei', artista: 'Jorge & Mateus', youtube: 'vZcjAmfkemk', porque: 'Eu achei em você o que eu estava procurando. E se quiser cinema, já tem par.' },
+    { titulo: 'De Janeiro a Janeiro', artista: 'Roberta Campos part. Nando Reis', youtube: '8nOEO7Hm7rg', porque: 'A gente começou no fim do ano, e eu quero você em todos os meses que vierem.' },
+    { titulo: 'Xonei', artista: 'Jorge & Mateus part. Henrique & Juliano', youtube: 'a3FDFSMz5JQ', porque: 'Frio na barriga, mão suando… é isso que você faz comigo. Essa é pra cantar alto.' },
+    { titulo: 'Amo Noite e Dia', artista: 'Jorge & Mateus', youtube: 'v1zKuQQKCkg', porque: 'Você é o primeiro pensamento do dia e o último antes de dormir.' },
+    { titulo: 'Meu Pedaço de Pecado', artista: 'João Gomes', youtube: 'H1DEczvTjgE', porque: 'Um forrozinho do jeito que você gosta, pra dançar de corpo colado comigo.' },
+    { titulo: 'Seu Astral', artista: 'Jorge & Mateus', youtube: 'fANtA8K3ugM', porque: 'Desde que você chegou, meu astral é outro. Você deixa tudo mais leve.' },
+    { titulo: 'Meu Abrigo', artista: 'Melim', youtube: 'gUpGTRR4Tt4', porque: 'Do seu lado eu encontro paz. Você é o meu lugar seguro.' },
+    { titulo: 'Logo Eu', artista: 'Jorge & Mateus', youtube: '4gmR2XfjztA', porque: 'Te vi e já te quis. E agora só quero viver o resto da vida com você.' },
+    { titulo: 'Cheia de Manias', artista: 'Raça Negra', youtube: 'Db3Zzd5D-E8', porque: 'Um clássico pra sorrir, porque eu amo até as suas manias.' },
+    { titulo: 'Aí Já Era', artista: 'Jorge & Mateus', youtube: 'OAYWtwDOMV8', porque: 'Eu era dono dos meus sentimentos… até ver o seu olhar. Aí já era.' },
+    { titulo: 'Tudo Que Você Quiser', artista: 'Luan Santana', youtube: '-YzDsDMYqdw', porque: 'Quero apoiar cada sonho seu e ver você sorrir em cada conquista.' },
+    { titulo: 'É Amor', artista: 'Jorge & Mateus', youtube: 't1hfqfdmcD8', porque: 'Não tem outro nome pra isso. É amor, e eu quero cuidar dele todo dia.' },
+    { titulo: 'Velha Infância', artista: 'Tribalistas', youtube: 'zwqrmEMB0wc', porque: 'Com você eu me sinto leve, rindo à toa, como criança.' },
+    { titulo: 'O Que É Que Tem', artista: 'Jorge & Mateus', youtube: '51lOFuCR7dE', porque: 'Se eu tô apaixonado por você? Tô. E todo mundo pode saber.' },
+    { titulo: 'A Hora É Agora', artista: 'Jorge & Mateus', youtube: 'hodnntAN-Z4', porque: 'O melhor lugar é sempre onde você está. Bora viver tudo o que vem pela frente.' },
+    { titulo: 'Eu Quero Só Você', artista: 'Jorge & Mateus', youtube: '7_l4UIjZ4dg', porque: 'Pode falar o que quiser por aí: eu quero só você.' },
+    { titulo: 'Aliança', artista: 'Tribalistas', youtube: 'moINq-uxPtY', porque: 'Pra caminhar junto, lado a lado, em cada passo da nossa história.' },
+  ];
+  {
+    const t = new URLSearchParams(location.search).get('dia');
+    const d = t ? new Date(t + 'T12:00') : new Date();
+    const n = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 11, 16)) / DIA);
+    const md = MUSICAS_DIA[((n % MUSICAS_DIA.length) + MUSICAS_DIA.length) % MUSICAS_DIA.length];
+    $('musicaDiaData').textContent = 'A música de ' + d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+    $('musicaDia').innerHTML = `<p>${md.porque}</p><div class="artista">♪ ${md.titulo} · ${md.artista}</div>
+      <button class="yt" data-id="${md.youtube}" data-ini="0" data-fim="0" aria-label="Tocar ${md.titulo}"
+        style="background-image:url(https://i.ytimg.com/vi/${md.youtube}/hqdefault.jpg)"><span>▶</span></button>`;
+  }
   $('musicas').innerHTML = CAPITULOS.filter(c => c.titulo).map(c => `<div class="musica"><p>${c.texto}</p>
       ${c.trecho ? `<blockquote>${c.trecho}</blockquote>` : ''}
       <div class="artista">♪ ${c.titulo} · ${c.artista}</div>
