@@ -118,6 +118,31 @@
   .botao { display: block; margin: 30px auto 0; border: 0; background: var(--rosa); color: #fff; font: 800 1rem 'Nunito', sans-serif;
            padding: 14px 28px; border-radius: 999px; cursor: pointer; box-shadow: 0 6px 18px rgba(232,106,146,.4); }
   .botao:hover { background: var(--vinho); }
+  /* próximos encontros */
+  .encontro { background: #fff; border-radius: 22px; padding: 26px 22px; box-shadow: 0 6px 20px rgba(232,106,146,.15); margin-top: 28px; text-align: center; }
+  .encontro .emoji { font-size: 3.2rem; }
+  .encontro h3 { margin: 6px 0 0; color: var(--vinho); font-size: 1.35rem; }
+  .encontro .legenda { color: #9a5a70; margin: 4px 0 18px; }
+  .encontro .passo { font-weight: 800; color: var(--vinho); margin: 18px 0 10px; }
+  .dias, .sessoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .sessoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .escolha { border: 2px solid var(--rosa-claro); background: var(--creme); color: #4a2a35; border-radius: 16px; padding: 10px 16px;
+             font: 600 1rem 'Nunito', sans-serif; cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
+  .escolha:hover { border-color: var(--rosa); }
+  .escolha[aria-pressed="true"] { border-color: var(--rosa); background: var(--rosa); color: #fff; transform: scale(1.04); }
+  .escolha b { display: block; font-size: 1.15rem; }
+  .encontro .tag { display: inline-block; font-size: .7rem; font-weight: 800; padding: 1px 6px; border-radius: 6px; background: var(--rosa-claro); color: var(--vinho); margin-top: 2px; }
+  .escolha[aria-pressed="true"] .tag { background: #fff; }
+  .marcado { display: none; }
+  .marcado p { font-size: 1.1rem; color: var(--vinho); font-weight: 600; margin: 8px 0; }
+  .marcado .regressiva { margin-bottom: 8px; }
+  .marcado.passou .regressiva { display: none; }
+  .marcado.passou .chegou { display: block; }
+  .acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+  .acoes .botao { margin: 0; text-decoration: none; }
+  .botao.leve { background: #fff; color: var(--rosa); box-shadow: inset 0 0 0 2px var(--rosa); }
+  .botao.leve:hover { background: var(--rosa-claro); }
+  .encontro .aviso { color: #c0392b; font-weight: 600; min-height: 1.6em; margin: 10px 0 0; }
   #segredo { display: none; text-align: center; font-size: 1.15rem; margin-top: 18px; color: var(--vinho); font-weight: 600; }
 
   /* frase: ela é */
@@ -199,6 +224,34 @@
       <div class="data">23/01/2027, às 17h</div>
       <div class="regressiva"><div><b class="d">0</b>dias</div><div><b class="h">0</b>horas</div><div><b class="m">0</b>min</div><div><b class="s">0</b>seg</div></div>
       <p class="chegou">É hoje! Bora cantar tudo juntos.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Próximos encontros</h2>
+  <p class="sub">Escolhe você, princesa</p>
+  <div class="encontro" id="cinema">
+    <div class="emoji">🍿🎬</div>
+    <h3>Cinema: Vingadores: Doutor Destino</h3>
+    <p class="legenda">Eu e você, juntinhos, no friozinho do cinema.</p>
+    <div id="escolher">
+      <div class="passo">1. Qual dia?</div>
+      <div class="dias" id="diasCinema"></div>
+      <div class="passo">2. Qual sessão?</div>
+      <div class="sessoes" id="sessoesCinema"></div>
+      <p class="aviso" id="avisoCinema" role="alert"></p>
+      <button class="botao" id="marcarCinema">Marcar nosso encontro</button>
+    </div>
+    <div class="marcado" id="marcado">
+      <p>Combinado! 💕</p>
+      <p id="textoMarcado"></p>
+      <div class="regressiva"><div><b class="d">0</b>dias</div><div><b class="h">0</b>horas</div><div><b class="m">0</b>min</div><div><b class="s">0</b>seg</div></div>
+      <p class="chegou">É hoje! Pipoca, mãozinha dada e friozinho.</p>
+      <div class="acoes">
+        <a class="botao" id="zapCinema" target="_blank" rel="noopener">Me avisar no WhatsApp</a>
+        <button class="botao leve" id="trocarCinema">Trocar horário</button>
+      </div>
     </div>
   </div>
 </section>
@@ -369,6 +422,43 @@
       ev.querySelector('.s').textContent = Math.floor(ms / 1e3) % 60;
     });
   }
+  // Cinema: ela escolhe dia e sessão; a escolha fica salva no celular dela.
+  const DIAS_CINEMA = [{ data: '2026-12-20', nome: 'Domingo', curto: '20/12' }, { data: '2026-12-21', nome: 'Segunda', curto: '21/12' }];
+  const SESSOES = [['14:00', 4, '2D'], ['15:00', 3, '3D'], ['16:30', 2, '2D'], ['17:00', 4, '2D'],
+                   ['18:00', 3, '3D'], ['19:30', 2, '2D'], ['20:00', 4, '2D'], ['21:00', 3, '2D']];
+  const escolhaCinema = JSON.parse(localStorage.getItem('encontro-cinema') || '{}');
+  const botoes = (el, itens, chave, html) => {
+    el.innerHTML = itens.map((it, i) => `<button class="escolha" data-i="${i}" aria-pressed="${escolhaCinema[chave] === i}">${html(it)}</button>`).join('');
+    el.onclick = e => {
+      const b = e.target.closest('.escolha'); if (!b) return;
+      escolhaCinema[chave] = +b.dataset.i;
+      el.querySelectorAll('.escolha').forEach(x => x.setAttribute('aria-pressed', x === b));
+      document.getElementById('avisoCinema').textContent = '';
+    };
+  };
+  botoes(document.getElementById('diasCinema'), DIAS_CINEMA, 'dia', d => `<b>${d.nome}</b>${d.curto}`);
+  botoes(document.getElementById('sessoesCinema'), SESSOES, 'sessao', ([h, sala, tipo]) => `<b>${h}</b>Sala ${sala} <span class="tag">${tipo}</span> <span class="tag">DUB</span>`);
+  function mostraCinema(marcado) {
+    const caixa = document.getElementById('marcado');
+    document.getElementById('escolher').style.display = marcado ? 'none' : '';
+    caixa.style.display = marcado ? 'block' : 'none';
+    if (!marcado) { caixa.removeAttribute('data-alvo'); return; }
+    const d = DIAS_CINEMA[escolhaCinema.dia], [h, sala, tipo] = SESSOES[escolhaCinema.sessao];
+    const texto = `${d.nome}, ${d.curto}, às ${h}, Sala ${sala} (${tipo} dublado)`;
+    document.getElementById('textoMarcado').textContent = texto;
+    caixa.dataset.alvo = `${d.data}T${h}`;
+    document.getElementById('zapCinema').href = 'https://wa.me/?text=' + encodeURIComponent(`Amor, escolhi nosso cinema de Vingadores: ${texto} 🍿💕`);
+  }
+  document.getElementById('marcarCinema').onclick = () => {
+    const falta = escolhaCinema.dia === undefined ? 'Escolhe o dia primeiro, princesa.' : escolhaCinema.sessao === undefined ? 'Agora escolhe a sessão.' : '';
+    document.getElementById('avisoCinema').textContent = falta;
+    if (falta) return;
+    localStorage.setItem('encontro-cinema', JSON.stringify(escolhaCinema));
+    mostraCinema(true);
+  };
+  document.getElementById('trocarCinema').onclick = () => { localStorage.removeItem('encontro-cinema'); mostraCinema(false); };
+  mostraCinema(escolhaCinema.dia !== undefined && escolhaCinema.sessao !== undefined);
+
   atualiza(); regressivas(); setInterval(() => { atualiza(); regressivas(); }, 1000);
 
   // Cada capítulo: um pedaço da nossa história e, depois, o trecho da música.
