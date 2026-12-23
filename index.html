@@ -55,11 +55,10 @@
   .momento .corpo { padding: 18px 22px 24px; }
   .momento h3 { margin: 0 0 8px; color: var(--vinho); line-height: 1.3; }
   .momento p { margin: 0; }
+  .momento video { display: block; width: 100%; height: 340px; object-fit: cover; border-radius: 14px; margin-top: 14px; background: #000; }
   .momento img { width: 100%; height: 300px; object-fit: cover; object-position: center 35%; border-radius: 14px; margin-top: 14px; }
   .momento blockquote { margin: 14px 0 0; padding: 12px 14px; background: var(--rosa-claro); border-left: 4px solid var(--rosa); border-radius: 0 12px 12px 0;
                         font-style: italic; color: var(--vinho); font-weight: 600; }
-  .videos { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 26px; }
-  .videos .video { margin: 0; flex: 1 1 260px; max-width: 320px; }
   .momento.fim .topo { background: linear-gradient(135deg, var(--rosa), var(--vinho)); color: #fff; }
   .momento.fim .passo { color: #fff; }
   .nav-historia { display: flex; align-items: center; justify-content: center; gap: 16px; }
@@ -273,6 +272,15 @@
         <img src="fotos/cinema.jpg" alt="Nós dois no cinema com óculos 3D, de mãos dadas" style="object-position: center 40%">
       </div>
     </article>
+    <article class="momento">
+      <div class="topo"><div class="ico">🏞️</div><span class="passo"></span><div class="data">Nossa trilha</div></div>
+      <div class="corpo">
+        <h3>Comigo vai ser assim: de tudo um pouco</h3>
+        <p>Poeira, risada e você de óculos de trilha, linda do mesmo jeito. Com a gente vai ser assim: viagens pra lugares lindos, jantares em lugares chiques, e muitas aventuras em lugares simples também. Em todos eles eu vou fazer de tudo pra ser inesquecível pra você.</p>
+        <blockquote>Porque a vida é boa. Mas do lado da pessoa certa, ela é inesquecível.</blockquote>
+        <video src="videos/trilha.mp4" autoplay muted loop playsinline controls aria-label="Vídeo da nossa trilha de UTV"></video>
+      </div>
+    </article>
     <article class="momento fim">
       <div class="topo"><div class="ico">✍️</div><span class="passo"></span><div class="data">Continua…</div></div>
       <div class="corpo">
@@ -300,11 +308,8 @@
 
 <section>
   <h2>Esse seu jeitinho</h2>
-  <p class="sub">Risonha, espontânea, aventureira e com a mão na frente da câmera: pare!</p>
-  <div class="videos">
-    <video class="video" src="videos/pare.mp4" autoplay muted loop playsinline controls></video>
-    <video class="video" src="videos/trilha.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
-  </div>
+  <p class="sub">Risonha, espontânea e com a mão na frente da câmera: pare!</p>
+  <video class="video" src="videos/pare.mp4" autoplay muted loop playsinline controls></video>
 </section>
 
 <section>
